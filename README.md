@@ -22,7 +22,8 @@ Registro de treinos baseado na ficha ULPPL de 5 dias (Upper, Lower, Push, Pull, 
 - Habit tracker anual: salvar um treino marca o dia; também dá para marcar e desmarcar manualmente.
 - Botões − e + para ajustar a carga (passo de 1, 2,5 ou 5 kg) e cronômetro de descanso por exercício.
 - Backup em arquivo: exportar, compartilhar e importar um `.json` com todo o histórico.
-- Animações nas trocas de aba e nos botões, desativadas automaticamente se o aparelho pedir menos movimento.
+- Recordes de carga destacados no treino e na evolução, com indicadores de recorde, última carga e progresso desde o início.
+- Animações nas trocas de aba, nos botões, nos exercícios concluídos e no cronômetro, desativadas automaticamente se o aparelho pedir menos movimento.
 - Funciona offline depois da primeira abertura.
 
 ## Publicar no GitHub Pages
@@ -30,7 +31,7 @@ Suba os arquivos da raiz (`index.html`, `manifest.webmanifest`, `sw.js` e os tr�
 
 ## Atualizar o app
 1. Altere os arquivos e envie para o repositório.
-2. Se mudou o `index.html`, aumente a versão do cache no `sw.js` (por exemplo, `diario-v6` para `diario-v7`). Sem isso, o celular pode continuar com a versão antiga.
+2. Se mudou o `index.html`, aumente a versão do cache no `sw.js` (por exemplo, `diario-v7` para `diario-v8`). Sem isso, o celular pode continuar com a versão antiga.
 3. Abra o app duas vezes no celular para carregar a versão nova.
 
 ## Dados e backup

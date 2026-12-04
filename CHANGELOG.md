@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## v7
+- Visual revisado com referências de apps de treino (Hevy, Strong, Fitbod): cartões com cantos maiores e sombra suave no tema claro, tema escuro mais profundo (quase preto) e barra de navegação translúcida.
+- Aba Treino: o número do exercício vira um ✓ verde quando a carga de trabalho é preenchida; a barra de progresso fica verde ao completar o dia; o campo "pulsa" ao usar − e +.
+- Recordes: selo "Recorde" no exercício quando a carga supera todas as anteriores, aviso ao salvar ("Novo recorde de carga!") e marcação na visão da semana. Calculado a partir do histórico, sem dado novo salvo.
+- Aba Evolução: três indicadores (Recorde, Última, Desde o início) com contagem animada, área preenchida sob a linha do gráfico e destaque no maior valor.
+- Cronômetro de descanso com anel de progresso circular e animação ao terminar.
+- Botão de salvar com ícone de ✓ desenhado; ícones da navegação com leve salto ao trocar de aba.
+- Todas as animações respeitam "reduzir movimento". Formato dos dados sem mudança.
+- Cache do service worker: `diario-v7`.
+
 ## Documentação
 - Adicionados `docs/contexto-diario-de-treino.md` e `docs/instrucoes-do-projeto.md`, para criar e manter o projeto no Claude.
 
