@@ -1,6 +1,6 @@
 # Diário de Treino: contexto do projeto
 
-Documento de referência do projeto. Versão atual do app: **v6** (dezembro de 2026).
+Documento de referência do projeto. Versão atual do app: **v7** (dezembro de 2026).
 
 ## Visão geral
 Webapp pessoal, instalável no Android como PWA, para registrar treinos da ficha ULPPL de 5 dias (Upper, Lower, Push, Pull, Legs). Registra carga por exercício (com aquecimento no primeiro exercício do dia), mostra a evolução por semana, controla o peso corporal com média semanal e marca os dias treinados num calendário anual. Dieta e metodologia do PDF original foram ignoradas de propósito.
@@ -9,12 +9,12 @@ Webapp pessoal, instalável no Android como PWA, para registrar treinos da ficha
 - Publicado em: https://baraodewerneck.github.io/diario-de-treino/ (GitHub Pages, pasta raiz da `main`)
 - Autor e único usuário: Filipe. Trabalha com design gráfico e estuda eletrotécnica.
 
-## Funcionalidades (v6)
-- **Treino:** escolha do dia e da data; carga de trabalho por exercício; dois campos de aquecimento só no primeiro exercício do dia; botões − e + com passo de 1, 2,5 ou 5 kg; barra de progresso do dia; valores em cinza mostram a última carga; nome de cada exercício editável (botão de lápis); cronômetro de descanso por exercício (−15 s, +15 s, som, vibração e tela acesa).
-- **Evolução:** gráfico da maior carga por semana por exercício; visão da semana com ▲/▼ em relação à semana anterior; navegação entre semanas.
+## Funcionalidades (v7)
+- **Treino:** escolha do dia e da data; carga de trabalho por exercício; dois campos de aquecimento só no primeiro exercício do dia; botões − e + com passo de 1, 2,5 ou 5 kg; barra de progresso do dia; valores em cinza mostram a última carga; nome de cada exercício editável (botão de lápis); cronômetro de descanso por exercício (−15 s, +15 s, som, vibração e tela acesa); número do exercício vira ✓ quando a carga é preenchida; selo "Recorde" quando a carga supera todas as anteriores (calculado do histórico) e aviso ao salvar; cronômetro com anel circular.
+- **Evolução:** gráfico da maior carga por semana por exercício; visão da semana com ▲/▼ em relação à semana anterior; navegação entre semanas; indicadores Recorde, Última e Desde o início; gráfico com área preenchida e destaque no maior valor; selo de recorde na visão da semana.
 - **Peso:** registro por data; gráfico de segunda a domingo com linha da média da semana; comparação com a semana anterior; histórico das últimas 8 médias semanais.
 - **Ano:** habit tracker com os 12 meses; salvar um treino marca o dia; marcar ou desmarcar manualmente; backup em arquivo (exportar, compartilhar e importar `.json`).
-- **Geral:** funciona offline; animações nas trocas de aba e botões; tema claro e escuro automático; ajustes de comportamento nativo no celular.
+- **Geral:** funciona offline; animações nas trocas de aba, botões, exercícios concluídos, recordes e cronômetro (todas respeitam "reduzir movimento"); tema claro e escuro automático; ajustes de comportamento nativo no celular.
 
 ## A ficha (fonte dos exercícios)
 Formato: exercício, séries, repetições, RIR, descanso. O primeiro exercício de cada dia tem 2 campos de aquecimento.
@@ -54,7 +54,7 @@ notion/                    4 CSVs para importar no Notion
 - **Rascunhos:** o que é digitado e ainda não salvo fica em memória (`DR`) e sobrevive à troca de abas, mas não a recarregar a página.
 - **Renderização:** cada aba é uma função que devolve HTML (`rT` treino, `rP` evolução, `rW` peso, `rY` ano); `R()` redesenha. Gráficos são SVG gerados no código.
 - **Backup:** arquivo `diario-treino-backup-AAAA-MM-DD.json` com todo o `S`. A importação valida `sessions`, `weights` e `habit` e substitui os dados atuais.
-- **Design:** fonte Barlow / Barlow Condensed; paleta laranja (`#c2410c` no claro, `#fb923c` no escuro) com variáveis CSS; tema segue o sistema.
+- **Design:** fonte Barlow / Barlow Condensed; paleta laranja (`#c2410c` no claro, `#fb923c` no escuro) e verde para concluído, âmbar para recordes; fundo escuro `#0b0f17` e cartões `#151a23`; cartões com raio de 16 px e sombra suave no claro; variáveis CSS; tema segue o sistema. Referências visuais: Hevy, Strong e Fitbod.
 
 ## Publicação e atualização
 1. Alterar os arquivos (nunca esquecer o `sw.js`: subir `diario-vN` para `diario-vN+1` quando o `index.html` mudar).
@@ -70,6 +70,7 @@ notion/                    4 CSVs para importar no Notion
 - **v4** interface renovada (paleta laranja, ícones SVG, progresso do dia, calendário por mês).
 - **v5** botões − e + com passo e cronômetro de descanso.
 - **v6** ajustes de comportamento nativo no celular (toque, hover, pull-to-refresh, barra de status).
+- **v7** visual e animações revisados (exercício concluído, recordes, indicadores da evolução, cronômetro circular, tema escuro mais profundo).
 
 ## Pontos de atenção (aprendidos no caminho)
 - Um `sw.js` vazio (já aconteceu por erro ao regravar o arquivo) quebra o funcionamento offline e as atualizações. Sempre conferir o tamanho do arquivo depois de editar.
@@ -81,7 +82,7 @@ notion/                    4 CSVs para importar no Notion
 
 ## Ideias para o futuro
 - Registro por série (repetições feitas e carga por série) e anotações por treino.
-- Gráfico de volume semanal (séries × repetições × carga) e recordes pessoais.
+- Gráfico de volume semanal (séries × repetições × carga).
 - Sincronização entre aparelhos (hoje só por backup manual).
 - Lembretes de treino.
 - Tela de edição da própria ficha (adicionar, remover e reordenar exercícios).
