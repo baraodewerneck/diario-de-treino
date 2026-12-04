@@ -11,6 +11,7 @@ Registro de treinos baseado na ficha ULPPL de 5 dias (Upper, Lower, Push, Pull, 
 | `notion/` | Quatro CSVs para importar no Notion: ficha, registro de treino, peso e habit tracker. |
 | `dados/ficha.json` | A ficha de treino em formato estruturado (exercícios, séries, repetições, RIR, descanso). |
 | `docs/` | Passo a passo de publicação no GitHub Pages e de importação no Obsidian e no Notion. |
+| `docs/contexto-diario-de-treino.md`, `docs/instrucoes-do-projeto.md` | Contexto e instruções para o projeto "Diário de Treino" no Claude. Atualizar a cada versão. |
 | `CHANGELOG.md` | Histórico das versões do app. |
 
 ## Funcionalidades do app

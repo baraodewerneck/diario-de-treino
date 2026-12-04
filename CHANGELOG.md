@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## Documentação
+- Adicionados `docs/contexto-diario-de-treino.md` e `docs/instrucoes-do-projeto.md`, para criar e manter o projeto no Claude.
+
 ## v6
 - Ajustes para parecer app nativo no celular: sem o clarão cinza ao tocar, hover só em dispositivos com mouse (some o estado "preso" após o toque), sem puxar-para-atualizar acidental, sem seleção de texto ao segurar botões, toque sem atraso e campos com no mínimo 16 px (sem zoom no iOS).
 - Cor da barra de status por tema (claro e escuro) e teclado que redimensiona a tela corretamente no Android.
