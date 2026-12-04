@@ -29,7 +29,7 @@ Suba os arquivos da raiz (`index.html`, `manifest.webmanifest`, `sw.js` e os tr�
 
 ## Atualizar o app
 1. Altere os arquivos e envie para o reposit처rio.
-2. Se mudou o `index.html`, aumente a vers찾o do cache no `sw.js` (por exemplo, `diario-v5` para `diario-v6`). Sem isso, o celular pode continuar com a vers찾o antiga.
+2. Se mudou o `index.html`, aumente a vers찾o do cache no `sw.js` (por exemplo, `diario-v6` para `diario-v7`). Sem isso, o celular pode continuar com a vers찾o antiga.
 3. Abra o app duas vezes no celular para carregar a vers찾o nova.
 
 ## Dados e backup

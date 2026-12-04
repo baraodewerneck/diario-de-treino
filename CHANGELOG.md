@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v6
+- Ajustes para parecer app nativo no celular: sem o clarão cinza ao tocar, hover só em dispositivos com mouse (some o estado "preso" após o toque), sem puxar-para-atualizar acidental, sem seleção de texto ao segurar botões, toque sem atraso e campos com no mínimo 16 px (sem zoom no iOS).
+- Cor da barra de status por tema (claro e escuro) e teclado que redimensiona a tela corretamente no Android.
+- Cache do service worker: `diario-v6`.
+
 ## v5
 - Botões − e + em cada campo de carga, com passo escolhido por você (1, 2,5 ou 5 kg). Se o campo está vazio, parte da última carga registrada.
 - Cronômetro de descanso: botão em cada exercício, com o tempo da ficha (maior valor da faixa). Fica visível em qualquer aba, aceita −15 s e +15 s, avisa com som e vibração ao terminar e mantém a tela acesa enquanto conta.

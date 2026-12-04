@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Diário de Treino</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c2410c">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111827">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -61,7 +63,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-
 .chip,.btn,nav button,.ib,.d{transition:transform .16s cubic-bezier(.3,.7,.4,1),background-color .28s,color .28s,border-color .28s,box-shadow .28s}
 .chip:active,.btn:active,.ib:active,nav button:active{transform:scale(.94)}
 .d:active{transform:scale(.8)}
-@media (hover:hover){.btn:hover{box-shadow:0 6px 16px rgba(47,91,234,.3);transform:translateY(-1px)}.chip:hover,.ib:hover{border-color:var(--ac)}}
+@media (hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 6px 16px rgba(47,91,234,.3);transform:translateY(-1px)}.chip:hover,.ib:hover{border-color:var(--ac)}}
 .btn.ok{background:var(--ok);border-color:var(--ok);animation:pop .45s}
 .d.pop{animation:pop .35s}
 .lst{transition:background-color .2s}.lst:active{background:var(--ac2)}
@@ -97,7 +99,7 @@ svg.ico{width:22px;height:22px;display:block;flex:none}
 .btn{min-height:48px;color:var(--on-ac);font-size:16px}
 .btn.s{min-width:44px;min-height:44px;color:var(--ac);font-size:18px}
 .btn.ok,.ib.ok{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
-@media (hover:hover){.btn:hover{box-shadow:0 6px 16px rgba(194,65,12,.3)}}
+@media (hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 6px 16px rgba(194,65,12,.3)}}
 .ib{width:44px;height:44px;border-radius:12px}
 .top{display:flex;align-items:center;gap:10px}
 .top .nm{flex:1;min-width:0}
@@ -160,6 +162,14 @@ details.card summary{min-height:44px;display:flex;align-items:center;cursor:poin
 body.rt-on #toast{bottom:calc(168px + env(safe-area-inset-bottom,0px))}
 body.rt-on{padding-bottom:176px}
 #toast{z-index:20}
+
+/* v6: comportamento nativo no celular */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{overscroll-behavior:none}
+textarea{overscroll-behavior:contain}
+input,textarea,select{font-size:max(16px,1em)}
+button,[role=button],a,.lst,summary,select{touch-action:manipulation}
+button,[role=button],.chip,.d,.lst,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style></head><body>
 <header class="hd"><div><p class="eyebrow" id="hdate"></p><h1>Diário de Treino</h1></div><span class="pill" id="wkc"></span></header>
 <div id="v"></div>
@@ -290,7 +300,7 @@ function rW(){
 const pts=[];for(let i=0;i<7;i++){const v=S.weights[addD(wwk,i)];if(v!=null)pts.push({i,v})}
 const avg=wAvg(wwk),pa=wAvg(addD(wwk,-7));
 const ws=[...new Set(Object.keys(S.weights).map(mon))].sort().reverse().slice(0,8);
-let h='<h2>Peso corporal</h2><div class="card"><div class="ins"><label class="f">Data<input type="date" value="'+wdate+'" onchange="wdate=this.value||today;R()"></label><label class="f">Peso (kg)<input id="wv" inputmode="decimal" value="'+(S.weights[wdate]!=null?fN(S.weights[wdate]):'')+'" placeholder="ex.: 75,4"></label></div><button class="btn" id="sw" onclick="saveW()">Salvar peso</button><p class="mu" style="margin:0">Deixe vazio e salve para apagar o registro da data.</p></div>'+
+let h='<h2>Peso corporal</h2><div class="card"><div class="ins"><label class="f">Data<input type="date" value="'+wdate+'" onchange="wdate=this.value||today;R()"></label><label class="f">Peso (kg)<input id="wv" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="'+(S.weights[wdate]!=null?fN(S.weights[wdate]):'')+'" placeholder="ex.: 75,4"></label></div><button class="btn" id="sw" onclick="saveW()">Salvar peso</button><p class="mu" style="margin:0">Deixe vazio e salve para apagar o registro da data.</p></div>'+
 '<div class="nav2"><button class="btn s" onclick="wwk=addD(wwk,-7);R(\'tl\')">‹</button><b>'+fmt(wwk)+' – '+fmt(addD(wwk,6))+'</b><button class="btn s" onclick="wwk=addD(wwk,7);R(\'tr\')">›</button></div><div class="card" style="--i:1">'+chart(pts,{labels:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],avg})+
 (avg!=null?'<p style="margin:6px 0 0"><b>Média da semana: '+fN(avg)+' kg</b>'+(pa!=null?' <span class="'+(avg-pa>=0?'up':'dn')+'">('+(avg-pa>=0?'+':'')+fN(avg-pa)+' kg vs. semana anterior)</span>':'')+'</p>':'')+'</div>';
 if(ws.length)h+='<h2>Médias semanais</h2><div class="card" style="--i:2">'+ws.map(w=>{const a=wAvg(w),p=wAvg(addD(w,-7)),d=p!=null?a-p:null;return'<div class="lst" onclick="wwk=\''+w+'\';R(\'soft\');scrollTo({top:0,behavior:\'smooth\'})"><span>Semana de '+fmt(w)+'</span><span><b>'+fN(a)+' kg</b> '+(d!=null?'<span class="'+(d>=0?'up':'dn')+'">'+(d>=0?'+':'')+fN(d)+'</span>':'')+'</span></div>'}).join('')+'</div>';
