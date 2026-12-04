@@ -9,7 +9,7 @@
 7. No Chrome do Android, abra o endereço, toque em ⋮ e escolha **Instalar app** (ou **Adicionar à tela inicial**).
 
 ## Atualizar depois
-Envie os arquivos novos pelo mesmo caminho (Add file → Upload files, substituindo os antigos). Se mudar o `index.html`, troque `diario-v1` por `diario-v2` no `sw.js`, para o celular baixar a versão nova.
+Envie os arquivos novos pelo mesmo caminho (Add file → Upload files, substituindo os antigos). Se mudar o `index.html`, troque `diario-v2` por `diario-v2` no `sw.js`, para o celular baixar a versão nova.
 
 ## Dados
-Ficam salvos no aparelho, no navegador onde o app foi instalado. Limpar os dados do Chrome ou desinstalar o app apaga o histórico. Use o campo de backup na aba Ano de vez em quando.
+Ficam salvos no aparelho, no navegador onde o app foi instalado. Limpar os dados do Chrome ou desinstalar o app apaga o histórico. Use o botão Exportar backup, na aba Ano, de vez em quando.

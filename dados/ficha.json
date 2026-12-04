@@ -1,0 +1,224 @@
+{
+ "protocolo": "ULPPL 5 dias",
+ "dias": [
+  {
+   "dia": 1,
+   "nome": "Upper",
+   "exercicios": [
+    {
+     "ordem": 1,
+     "exercicio": "Supino Inclinado com Halteres",
+     "grupo": "Peito",
+     "series": 5,
+     "repeticoes": "8–10",
+     "rir": "RIR 2",
+     "descanso": "2–2,5 min"
+    },
+    {
+     "ordem": 2,
+     "exercicio": "Puxada Alta Pegada Pronada",
+     "grupo": "Costas",
+     "series": 5,
+     "repeticoes": "8–10",
+     "rir": "RIR 2",
+     "descanso": "2–2,5 min"
+    },
+    {
+     "ordem": 3,
+     "exercicio": "Elevação Lateral com Halteres",
+     "grupo": "Ombro lateral",
+     "series": 3,
+     "repeticoes": "12–15",
+     "rir": "RIR 1–2",
+     "descanso": "1,5 min"
+    },
+    {
+     "ordem": 4,
+     "exercicio": "Rosca Direta com Barra W",
+     "grupo": "Bíceps",
+     "series": 3,
+     "repeticoes": "10–12",
+     "rir": "RIR 1–2",
+     "descanso": "1,5 min"
+    },
+    {
+     "ordem": 5,
+     "exercicio": "Tríceps Testa na Polia",
+     "grupo": "Tríceps",
+     "series": 3,
+     "repeticoes": "10–12",
+     "rir": "RIR 1–2",
+     "descanso": "1,5 min"
+    }
+   ]
+  },
+  {
+   "dia": 2,
+   "nome": "Lower",
+   "exercicios": [
+    {
+     "ordem": 1,
+     "exercicio": "Agachamento Livre com Barra",
+     "grupo": "Quadríceps",
+     "series": 4,
+     "repeticoes": "6–8",
+     "rir": "RIR 2",
+     "descanso": "2,5–3 min"
+    },
+    {
+     "ordem": 2,
+     "exercicio": "Cadeira Extensora",
+     "grupo": "Quadríceps",
+     "series": 3,
+     "repeticoes": "10–12",
+     "rir": "RIR 1",
+     "descanso": "1,5 min"
+    },
+    {
+     "ordem": 3,
+     "exercicio": "Stiff com Halteres / Barra",
+     "grupo": "Posteriores",
+     "series": 5,
+     "repeticoes": "8–10",
+     "rir": "RIR 2",
+     "descanso": "2 min"
+    },
+    {
+     "ordem": 4,
+     "exercicio": "Gêmeos em Pé no Aparelho",
+     "grupo": "Panturrilhas",
+     "series": 4,
+     "repeticoes": "12–15",
+     "rir": "RIR 1",
+     "descanso": "1,5 min"
+    }
+   ]
+  },
+  {
+   "dia": 3,
+   "nome": "Push",
+   "exercicios": [
+    {
+     "ordem": 1,
+     "exercicio": "Supino Reto com Barra",
+     "grupo": "Peito",
+     "series": 4,
+     "repeticoes": "6–8",
+     "rir": "RIR 2",
+     "descanso": "2,5–3 min"
+    },
+    {
+     "ordem": 2,
+     "exercicio": "Crossover na Polia Média",
+     "grupo": "Peito",
+     "series": 3,
+     "repeticoes": "12–15",
+     "rir": "RIR 1",
+     "descanso": "1,5 min"
+    },
+    {
+     "ordem": 3,
+     "exercicio": "Desenvolvimento com Halteres",
+     "grupo": "Ombros",
+     "series": 4,
+     "repeticoes": "8–10",
+     "rir": "RIR 2",
+     "descanso": "2 min"
+    },
+    {
+     "ordem": 4,
+     "exercicio": "Tríceps Corda na Polia",
+     "grupo": "Tríceps",
+     "series": 4,
+     "repeticoes": "10–12",
+     "rir": "RIR 1",
+     "descanso": "1,5 min"
+    }
+   ]
+  },
+  {
+   "dia": 4,
+   "nome": "Pull",
+   "exercicios": [
+    {
+     "ordem": 1,
+     "exercicio": "Remada Curvada com Barra",
+     "grupo": "Costas",
+     "series": 4,
+     "repeticoes": "8–10",
+     "rir": "RIR 2",
+     "descanso": "2–2,5 min"
+    },
+    {
+     "ordem": 2,
+     "exercicio": "Pulldown na Polia (Braços Estendidos)",
+     "grupo": "Costas",
+     "series": 3,
+     "repeticoes": "12–15",
+     "rir": "RIR 1",
+     "descanso": "1,5 min"
+    },
+    {
+     "ordem": 3,
+     "exercicio": "Crucifixo Invertido no Pec Deck",
+     "grupo": "Ombro posterior",
+     "series": 3,
+     "repeticoes": "12–15",
+     "rir": "RIR 1",
+     "descanso": "1,5 min"
+    },
+    {
+     "ordem": 4,
+     "exercicio": "Rosca Inclinada com Halteres",
+     "grupo": "Bíceps",
+     "series": 4,
+     "repeticoes": "10–12",
+     "rir": "RIR 1–2",
+     "descanso": "1,5 min"
+    }
+   ]
+  },
+  {
+   "dia": 5,
+   "nome": "Legs",
+   "exercicios": [
+    {
+     "ordem": 1,
+     "exercicio": "Leg Press 45°",
+     "grupo": "Quadríceps",
+     "series": 4,
+     "repeticoes": "8–10",
+     "rir": "RIR 2",
+     "descanso": "2,5 min"
+    },
+    {
+     "ordem": 2,
+     "exercicio": "Passada / Afundo com Halteres",
+     "grupo": "Quadríceps",
+     "series": 3,
+     "repeticoes": "10–12 por perna",
+     "rir": "RIR 1–2",
+     "descanso": "2 min"
+    },
+    {
+     "ordem": 3,
+     "exercicio": "Mesa Flexora",
+     "grupo": "Posteriores",
+     "series": 5,
+     "repeticoes": "10–12",
+     "rir": "RIR 1",
+     "descanso": "1,5 min"
+    },
+    {
+     "ordem": 4,
+     "exercicio": "Gêmeos Sentado (Aparelho)",
+     "grupo": "Panturrilhas",
+     "series": 4,
+     "repeticoes": "12–15",
+     "rir": "RIR 1",
+     "descanso": "1,5 min"
+    }
+   ]
+  }
+ ]
+}
