@@ -24,6 +24,7 @@ Registro de treinos baseado na ficha ULPPL de 5 dias (Upper, Lower, Push, Pull, 
 - Backup em arquivo: exportar, compartilhar e importar um `.json` com todo o histórico.
 - Recordes de carga destacados no treino e na evolução, com indicadores de recorde, última carga e progresso desde o início.
 - Animações nas trocas de aba, nos botões, nos exercícios concluídos e no cronômetro, desativadas automaticamente se o aparelho pedir menos movimento.
+- Tela de login (usuário e senha) com opção de manter conectado e botão "Sair do app" na aba Ano. Só o hash da senha fica no código; para trocar, veja `docs/trocar-senha.md`.
 - Funciona offline depois da primeira abertura.
 
 ## Publicar no GitHub Pages
@@ -31,10 +32,11 @@ Suba os arquivos da raiz (`index.html`, `manifest.webmanifest`, `sw.js` e os tr�
 
 ## Atualizar o app
 1. Altere os arquivos e envie para o repositório.
-2. Se mudou o `index.html`, aumente a versão do cache no `sw.js` (por exemplo, `diario-v7` para `diario-v8`). Sem isso, o celular pode continuar com a versão antiga.
+2. Se mudou o `index.html`, aumente a versão do cache no `sw.js` (por exemplo, `diario-v8` para `diario-v9`). Sem isso, o celular pode continuar com a versão antiga.
 3. Abra o app duas vezes no celular para carregar a versão nova.
 
 ## Dados e backup
 - Tudo fica no navegador onde o app foi instalado. Limpar os dados do navegador ou desinstalar o app apaga o histórico.
 - Use *Ano → Backup dos dados → Exportar backup* de vez em quando.
+- O login é uma barreira de tela no aparelho, não uma proteção de servidor: o site é estático e o código é público. Os dados nunca saem do aparelho.
 - As versões do Obsidian e do Notion têm dados próprios e não sincronizam com o app.

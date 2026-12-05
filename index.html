@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
+<html lang="pt-BR" class="lk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Diário de Treino</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -222,7 +222,38 @@ svg.rr{width:48px;height:48px;flex:none;transform:rotate(-90deg)}
 .ar{opacity:0;animation:ptin .6s .35s ease forwards}
 .lst .prb{margin-left:6px;padding:2px 8px 2px 6px;font-size:11px}
 .d.on{box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+
+/* v8: tela de login */
+#lg{display:none}
+html.lk body{padding-bottom:14px}
+html.lk body>*:not(#lg){display:none!important}
+html.lk #lg{display:flex;min-height:calc(100vh - 28px);min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));align-items:center;justify-content:center}
+html.lk:not(.lf) #lg .card{visibility:hidden}
+#lg .card{width:100%;max-width:380px;padding:22px 18px;animation:up .45s var(--ease) both}
+#lg .lgi{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 10px}
+#lg h1{text-align:center}
+#lg .mu{text-align:center;margin:2px 0 16px}
+#lg .f{margin:0 0 12px;font-size:14px;font-weight:600}
+#lg input[type=text],#lg input[type=password]{min-height:48px;padding:11px 12px}
+.pw{display:flex;gap:6px}.pw input{flex:1}
+.pw .ib{width:48px;height:48px}
+.lgk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.lgk input{width:22px;height:22px;margin:0;accent-color:var(--ac);flex:none}
+#lge{color:var(--bad);font-weight:600;font-size:14px;text-align:center;min-height:20px;margin:4px 0 0}
+#lg .btn[disabled]{opacity:.7;cursor:progress}
+#lg .card.sh{animation:shk .4s var(--ease)}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.lgo{color:var(--bad)!important}
 </style></head><body>
+<div id="lg"><form class="card" id="lgf" autocomplete="on" novalidate>
+<img class="lgi" src="icon-192.png" alt="" width="64" height="64">
+<h1>Diário de Treino</h1><p class="mu">Entre para ver seus treinos.</p>
+<label class="f">Usuário<input type="text" id="lgu" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+<label class="f" for="lgp">Senha<span class="pw"><input type="password" id="lgp" name="password" autocomplete="current-password" required><button type="button" class="ib" id="lgv" aria-label="Mostrar senha" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<label class="lgk"><input type="checkbox" id="lgr" checked>Manter conectado neste aparelho</label>
+<button class="btn" id="lgb" type="submit">Entrar</button>
+<p id="lge" role="alert"></p>
+</form></div>
 <header class="hd"><div><p class="eyebrow" id="hdate"></p><h1>Diário de Treino</h1></div><span class="pill" id="wkc"></span></header>
 <div id="v"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -380,7 +411,7 @@ const off=(new Date(yr,m,1).getDay()+6)%7,dim=new Date(yr,m+1,0).getDate();let c
 for(let i=0;i<off;i++)cells+='<div class="d e"></div>';
 for(let d=1;d<=dim;d++){const k=yr+'-'+pad(m+1)+'-'+pad(d),on=S.habit[k];if(on)c++;cells+='<div class="d '+(on?'on ':'')+(k==today?'t':'')+'" role="button" tabindex="0" aria-pressed="'+!!on+'" aria-label="'+d+' de '+M[m]+'" onclick="tg(this,\''+k+'\')">'+d+'</div>'}
 h+='<div class="mn'+(yr==new Date().getFullYear()&&m==new Date().getMonth()?' cur':'')+'" id="mn'+m+'" style="--i:'+Math.min(m,8)+'"><div class="row"><b>'+M[m]+'</b><span class="mu" id="mc'+m+'">'+c+'</span></div><div class="wd" aria-hidden="true">'+['S','T','Q','Q','S','S','D'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="cal">'+cells+'</div></div>'}
-h+='</div><details class="card"><summary>Backup dos dados</summary><p class="mu">Exporte um arquivo com todo o seu histórico e guarde no aparelho, no Drive ou onde preferir. Para voltar os dados, use Importar e escolha o arquivo.'+(S.lastBackup?' Último backup: '+S.lastBackup.slice(8,10)+'/'+S.lastBackup.slice(5,7)+'/'+S.lastBackup.slice(0,4)+'.':'')+'</p><button class="btn" onclick="exportB()">Exportar backup</button>'+(navigator.canShare&&navigator.share?'<button class="btn s" style="width:100%;margin:0 0 8px" onclick="shareB()">Compartilhar backup…</button>':'')+'<button class="btn s" style="width:100%;margin:0" onclick="$(\'#bf\').click()">Importar backup</button><input id="bf" type="file" accept=".json,application/json" hidden onchange="importB(this)"></details>';
+h+='</div><details class="card"><summary>Backup dos dados</summary><p class="mu">Exporte um arquivo com todo o seu histórico e guarde no aparelho, no Drive ou onde preferir. Para voltar os dados, use Importar e escolha o arquivo.'+(S.lastBackup?' Último backup: '+S.lastBackup.slice(8,10)+'/'+S.lastBackup.slice(5,7)+'/'+S.lastBackup.slice(0,4)+'.':'')+'</p><button class="btn" onclick="exportB()">Exportar backup</button>'+(navigator.canShare&&navigator.share?'<button class="btn s" style="width:100%;margin:0 0 8px" onclick="shareB()">Compartilhar backup…</button>':'')+'<button class="btn s" style="width:100%;margin:0" onclick="$(\'#bf\').click()">Importar backup</button><input id="bf" type="file" accept=".json,application/json" hidden onchange="importB(this)"></details><button class="btn s lgo" style="width:100%;margin:4px 0 8px" onclick="logout()">Sair do app</button>';
 return h}
 const bkFile=()=>{S.lastBackup=today;save();return new File([JSON.stringify(S,null,1)],'diario-treino-backup-'+today+'.json',{type:'application/json'})};
 function exportB(){
@@ -412,4 +443,27 @@ addEventListener('resize',setNav);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setNav);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+</script>
+<script>
+/* v8: login. Só o hash fica no código: PBKDF2-SHA256 de "usuário\nsenha" com salt, e aqui o SHA-256 dessa chave. */
+const AUTH={s:'f79bede1adb2a3d00ba82294b1a2c3a9',i:600000,v:'276c07fb5696b407ec62d6b8bd65f5b665b641b8c99302e0e66f0b100b631434'},AK='ft1_auth';
+const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhx=t=>new Uint8Array(t.match(/../g).map(x=>parseInt(x,16)));
+const sha=async t=>hx(await crypto.subtle.digest('SHA-256',unhx(t)));
+async function derive(u,p){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(u.trim().toLowerCase()+'\n'+p),'PBKDF2',false,['deriveBits']);return hx(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhx(AUTH.s),iterations:AUTH.i},k,256))}
+const tok=()=>{try{return localStorage.getItem(AK)||sessionStorage.getItem(AK)}catch(e){return null}};
+function unlock(anim){document.documentElement.classList.remove('lk','lf');scrollTo(0,0);if(anim)R('soft');requestAnimationFrame(setNav)}
+function showLogin(msg){const H=document.documentElement;H.classList.add('lk','lf');$('#lge').textContent=msg||'';$('#lgp').value=''}
+function logout(){try{localStorage.removeItem(AK);sessionStorage.removeItem(AK)}catch(e){}try{rStop()}catch(e){}$('#lgu').value='';showLogin();scrollTo(0,0)}
+$('#lgv').onclick=function(){const p=$('#lgp'),on=p.type=='password';p.type=on?'text':'password';this.setAttribute('aria-pressed',on);this.setAttribute('aria-label',on?'Ocultar senha':'Mostrar senha')};
+$('#lgf').addEventListener('submit',async e=>{e.preventDefault();const b=$('#lgb'),u=$('#lgu').value,p=$('#lgp').value;if(b.disabled)return;
+if(!u.trim()||!p){$('#lge').textContent='Preencha usuário e senha.';return}
+b.disabled=true;b.textContent='Entrando…';$('#lge').textContent='';
+try{const k=await derive(u,p);if(await sha(k)===AUTH.v){try{($('#lgr').checked?localStorage:sessionStorage).setItem(AK,k)}catch(e){}$('#lgp').value='';unlock(true)}
+else{$('#lge').textContent='Usuário ou senha incorretos.';$('#lgp').value='';const c=$('#lgf');c.classList.remove('sh');void c.offsetWidth;c.classList.add('sh');$('#lgp').focus()}}
+catch(err){$('#lge').textContent='Não foi possível verificar a senha neste navegador.'}
+b.disabled=false;b.textContent='Entrar'});
+(async()=>{if(!(window.crypto&&crypto.subtle)){showLogin('Abra o app pelo endereço https para entrar.');$('#lgb').disabled=true;return}
+const t=tok();try{if(t&&/^[0-9a-f]{64}$/.test(t)&&await sha(t)===AUTH.v){unlock(false);return}}catch(e){}
+showLogin()})();
 </script></body></html>
