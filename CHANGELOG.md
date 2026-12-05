@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## v8
+- Tela de login ao abrir o app (usuário e senha), no mesmo visual do app, com tema claro e escuro.
+- O usuário e a senha não aparecem no código: fica só um hash PBKDF2-SHA256 com salt (600 mil iterações), conferido no próprio aparelho na hora de entrar. Funciona offline.
+- Opção "Manter conectado neste aparelho" (marcada por padrão). Desmarcada, o login vale só até fechar o app.
+- Botão "Sair do app" na aba Ano. Sair não apaga nenhum dado.
+- A sessão fica na chave nova `ft1_auth` do `localStorage`, separada dos dados. O formato de `ft1` e do backup `.json` não mudou.
+- Como trocar o usuário ou a senha: `docs/trocar-senha.md`.
+- Cache do service worker: `diario-v8`.
+
 ## v7
 - Visual revisado com referências de apps de treino (Hevy, Strong, Fitbod): cartões com cantos maiores e sombra suave no tema claro, tema escuro mais profundo (quase preto) e barra de navegação translúcida.
 - Aba Treino: o número do exercício vira um ✓ verde quando a carga de trabalho é preenchida; a barra de progresso fica verde ao completar o dia; o campo "pulsa" ao usar − e +.

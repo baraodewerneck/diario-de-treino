@@ -1,6 +1,6 @@
 # Diário de Treino: contexto do projeto
 
-Documento de referência do projeto. Versão atual do app: **v7** (dezembro de 2026).
+Documento de referência do projeto. Versão atual do app: **v8** (dezembro de 2026).
 
 ## Visão geral
 Webapp pessoal, instalável no Android como PWA, para registrar treinos da ficha ULPPL de 5 dias (Upper, Lower, Push, Pull, Legs). Registra carga por exercício (com aquecimento no primeiro exercício do dia), mostra a evolução por semana, controla o peso corporal com média semanal e marca os dias treinados num calendário anual. Dieta e metodologia do PDF original foram ignoradas de propósito.
@@ -9,7 +9,8 @@ Webapp pessoal, instalável no Android como PWA, para registrar treinos da ficha
 - Publicado em: https://baraodewerneck.github.io/diario-de-treino/ (GitHub Pages, pasta raiz da `main`)
 - Autor e único usuário: Filipe. Trabalha com design gráfico e estuda eletrotécnica.
 
-## Funcionalidades (v7)
+## Funcionalidades (v8)
+- **Login:** tela de usuário e senha ao abrir; "Manter conectado neste aparelho" (padrão marcado); botão "Sair do app" na aba Ano. Sair não apaga dados.
 - **Treino:** escolha do dia e da data; carga de trabalho por exercício; dois campos de aquecimento só no primeiro exercício do dia; botões − e + com passo de 1, 2,5 ou 5 kg; barra de progresso do dia; valores em cinza mostram a última carga; nome de cada exercício editável (botão de lápis); cronômetro de descanso por exercício (−15 s, +15 s, som, vibração e tela acesa); número do exercício vira ✓ quando a carga é preenchida; selo "Recorde" quando a carga supera todas as anteriores (calculado do histórico) e aviso ao salvar; cronômetro com anel circular.
 - **Evolução:** gráfico da maior carga por semana por exercício; visão da semana com ▲/▼ em relação à semana anterior; navegação entre semanas; indicadores Recorde, Última e Desde o início; gráfico com área preenchida e destaque no maior valor; selo de recorde na visão da semana.
 - **Peso:** registro por data; gráfico de segunda a domingo com linha da média da semana; comparação com a semana anterior; histórico das últimas 8 médias semanais.
@@ -49,6 +50,7 @@ notion/                    4 CSVs para importar no Notion
   - `S.habit[AAAA-MM-DD] = true`
   - `S.names[id] = "nome personalizado"`
   - `S.step` (passo da carga) e `S.lastBackup` (data do último backup)
+- **Login (v8):** o código guarda só `AUTH = {s: salt, i: iterações, v: hash}`. Ao entrar, o app calcula a chave PBKDF2-SHA256 (600 mil iterações) de `usuário (sem espaços, minúsculo) + "\n" + senha` com o salt e compara o SHA-256 dessa chave com `v`. A chave vai para `ft1_auth` no `localStorage` (ou `sessionStorage` se "Manter conectado" estiver desmarcado); na abertura, o app confere o SHA-256 dela de novo. `ft1_auth` fica fora do `S` e do backup. Para trocar usuário ou senha: `docs/trocar-senha.md` (nunca escrever a senha em texto no repositório).
 - **IDs de exercício:** `d{dia}e{posição}` a partir de 0 (por exemplo `d0e0` é o Supino Inclinado). O histórico depende deles. O nome exibido vem de `S.names[id]` ou do nome da ficha.
 - **Semana:** começa na segunda-feira. As datas são texto `AAAA-MM-DD`, calculadas no fuso local.
 - **Rascunhos:** o que é digitado e ainda não salvo fica em memória (`DR`) e sobrevive à troca de abas, mas não a recarregar a página.
@@ -71,6 +73,7 @@ notion/                    4 CSVs para importar no Notion
 - **v5** botões − e + com passo e cronômetro de descanso.
 - **v6** ajustes de comportamento nativo no celular (toque, hover, pull-to-refresh, barra de status).
 - **v7** visual e animações revisados (exercício concluído, recordes, indicadores da evolução, cronômetro circular, tema escuro mais profundo).
+- **v8** tela de login com hash PBKDF2, manter conectado e botão Sair.
 
 ## Pontos de atenção (aprendidos no caminho)
 - Um `sw.js` vazio (já aconteceu por erro ao regravar o arquivo) quebra o funcionamento offline e as atualizações. Sempre conferir o tamanho do arquivo depois de editar.
@@ -78,6 +81,7 @@ notion/                    4 CSVs para importar no Notion
 - Compatibilidade de dados vem primeiro: novos campos opcionais, nunca renomear chaves.
 - Notificações com o app fechado não são possíveis neste modelo: o cronômetro depende da tela aberta, e o navegador pode atrasar o aviso se a tela for bloqueada.
 - O repositório é público: nada de dados pessoais nele.
+- O login é só uma barreira de tela: quem lê o código público pode contorná-lo, e o hash publicado permite tentar adivinhar a senha fora do app. Ele impede que alguém com o celular na mão abra o app, não mais que isso. Senha longa deixa a adivinhação inviável.
 - Testar em celular real: clarão ao tocar, hover, teclado, área segura, som e vibração só aparecem no aparelho.
 
 ## Ideias para o futuro
